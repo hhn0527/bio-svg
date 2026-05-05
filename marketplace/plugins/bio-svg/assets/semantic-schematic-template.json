@@ -1,0 +1,275 @@
+{
+  "diagram_type": "semantic-schematic",
+  "schematic_style": "publication",
+  "title": "Bioinformatics Toolkit Semantic Schematic",
+  "subtitle": "Synthetic publication-style overview for package and SDK repositories",
+  "theme": "amber-lab",
+  "schematic_spec": {
+    "schematic_style": "publication",
+    "max_visible_nodes": 14,
+    "max_arrows": 12,
+    "edge_policy": "semantic-grammar",
+    "main_story": "The toolkit accepts raw or precomputed inputs, creates a shared analysis object, runs a compact set of high-value analyses, and exports tables, models, figures, and reports.",
+    "macro_regions": [
+      {"id": "input-qc-region", "motif": "input-qc", "label": "Input / QC"},
+      {"id": "mode-region", "motif": "alternative-mode", "label": "Alternative modes"},
+      {"id": "shared-region", "motif": "shared-intermediate", "label": "Shared object"},
+      {"id": "core-region", "motif": "core-analysis", "label": "Core analysis"},
+      {"id": "output-region", "motif": "output-ribbon", "label": "Outputs"}
+    ],
+    "input_qc": {
+      "id": "input-qc-region",
+      "label": "Input / QC",
+      "nodes": [
+        {
+          "id": "input-data",
+          "label": "Raw samples / precomputed matrices",
+          "meta": "accepted data"
+        },
+        {
+          "id": "input-qc",
+          "label": "Input validation / QC",
+          "meta": "sample, feature, and format checks"
+        }
+      ]
+    },
+    "mode_panels": [
+      {
+        "id": "raw-data-mode",
+        "label": "Raw-data mode",
+        "meta": "builds shared object",
+        "nodes": [
+          {
+            "id": "raw-data-prep",
+            "label": "Raw data preparation",
+            "meta": "QC, mapping, quantification"
+          }
+        ]
+      },
+      {
+        "id": "object-mode",
+        "label": "Precomputed-object mode",
+        "meta": "formats shared object",
+        "nodes": [
+          {
+            "id": "object-import",
+            "label": "Object import / normalization",
+            "meta": "matrix, table, or object input"
+          }
+        ]
+      }
+    ],
+    "side_branches": [
+      {
+        "id": "reference-branch",
+        "label": "Reference preparation",
+        "meta": "indices, signatures, resources"
+      },
+      {
+        "id": "validation-branch",
+        "label": "Benchmark / validation",
+        "meta": "optional comparisons"
+      }
+    ],
+    "shared_intermediate": {
+      "id": "shared-intermediate",
+      "label": "Shared analysis object",
+      "meta": "matrix, object, call set, or feature table"
+    },
+    "core_analysis": {
+      "id": "core-analysis-region",
+      "label": "Core analysis modules",
+      "nodes": [
+        {
+          "id": "signature-scoring",
+          "label": "Signature / pathway scoring",
+          "methods": ["PCA", "z-score", "enrichment"]
+        },
+        {
+          "id": "composition-analysis",
+          "label": "Composition / abundance analysis",
+          "methods": ["deconvolution", "cell type scores", "taxa profiles"]
+        },
+        {
+          "id": "subtype-modeling",
+          "label": "Subtype, interaction, and models",
+          "methods": ["clustering", "networks", "classifiers"]
+        }
+      ]
+    },
+    "outputs": [
+      {"id": "output-score-tables", "label": "Score and feature tables"},
+      {"id": "output-abundance", "label": "Abundance profiles"},
+      {"id": "output-models", "label": "Models and labels"},
+      {"id": "output-reports", "label": "Reports and figures"}
+    ],
+    "visible_nodes": [
+      {"id": "input-data", "label": "Raw samples / precomputed matrices"},
+      {"id": "input-qc", "label": "Input validation / QC"},
+      {"id": "raw-data-prep", "label": "Raw data preparation"},
+      {"id": "object-import", "label": "Object import / normalization"},
+      {"id": "reference-branch", "label": "Reference preparation"},
+      {"id": "validation-branch", "label": "Benchmark / validation"},
+      {"id": "shared-intermediate", "label": "Shared analysis object"},
+      {"id": "signature-scoring", "label": "Signature / pathway scoring"},
+      {"id": "composition-analysis", "label": "Composition / abundance analysis"},
+      {"id": "subtype-modeling", "label": "Subtype, interaction, and models"},
+      {"id": "output-score-tables", "label": "Score and feature tables"},
+      {"id": "output-abundance", "label": "Abundance profiles"},
+      {"id": "output-models", "label": "Models and labels"},
+      {"id": "output-reports", "label": "Reports and figures"}
+    ],
+    "hidden_details": {
+      "raw-data-prep": ["read QC", "mapping", "feature quantification"],
+      "object-import": ["matrix import", "annotation", "normalization"],
+      "signature-scoring": ["PCA", "z-score", "enrichment"],
+      "composition-analysis": ["deconvolution", "cell type scores", "taxa profiles"],
+      "subtype-modeling": ["clustering", "networks", "classifiers"]
+    },
+    "evidence_map": {
+      "input-data": "README / docs",
+      "input-qc": "source modules",
+      "raw-data-prep": "source modules",
+      "object-import": "source modules",
+      "reference-branch": "reference helpers",
+      "validation-branch": "benchmark or validation docs",
+      "shared-intermediate": "artifact graph",
+      "signature-scoring": "analysis modules",
+      "composition-analysis": "analysis modules",
+      "subtype-modeling": "analysis modules",
+      "output-score-tables": "output docs",
+      "output-abundance": "output docs",
+      "output-models": "output docs",
+      "output-reports": "output docs"
+    },
+    "semantic_relations": [
+      {
+        "id": "input-sequence",
+        "type": "backbone",
+        "channel": "input_sequence",
+        "from": "input-data",
+        "to": "input-qc",
+        "carries": "accepted inputs become validated inputs"
+      },
+      {
+        "id": "input-to-top-bus",
+        "type": "backbone",
+        "channel": "top_bus",
+        "from": "input-qc-region",
+        "to": "top-bus",
+        "carries": "validated inputs move onto the schematic bus"
+      },
+      {
+        "id": "raw-mode-entry",
+        "type": "mode_entry",
+        "channel": "top_bus",
+        "from": "top-bus",
+        "to": "raw-data-mode",
+        "carries": "raw-data inputs enter one preparation mode"
+      },
+      {
+        "id": "object-mode-entry",
+        "type": "mode_entry",
+        "channel": "top_bus",
+        "from": "top-bus",
+        "to": "object-mode",
+        "carries": "precomputed inputs enter an alternative mode"
+      },
+      {
+        "id": "raw-mode-merge",
+        "type": "mode_merge",
+        "channel": "merge_rail",
+        "from": "raw-data-mode",
+        "to": "shared-intermediate",
+        "carries": "mode output becomes the shared object"
+      },
+      {
+        "id": "object-mode-merge",
+        "type": "mode_merge",
+        "channel": "merge_rail",
+        "from": "object-mode",
+        "to": "shared-intermediate",
+        "carries": "mode output becomes the shared object"
+      },
+      {
+        "id": "reference-side-entry",
+        "type": "side_branch",
+        "channel": "bus",
+        "from": "top-bus",
+        "to": "reference-branch",
+        "carries": "optional reference preparation uses accepted inputs"
+      },
+      {
+        "id": "reference-side-output",
+        "type": "side_branch",
+        "channel": "output",
+        "from": "reference-branch",
+        "to": "output-ribbon",
+        "carries": "reference resources contribute deliverables"
+      },
+      {
+        "id": "validation-side-entry",
+        "type": "side_branch",
+        "channel": "bus",
+        "from": "top-bus",
+        "to": "validation-branch",
+        "carries": "optional validation uses accepted inputs"
+      },
+      {
+        "id": "validation-side-output",
+        "type": "side_branch",
+        "channel": "output",
+        "from": "validation-branch",
+        "to": "output-ribbon",
+        "carries": "validation contributes reports"
+      },
+      {
+        "id": "shared-to-core",
+        "type": "shared_to_core",
+        "channel": "trunk",
+        "from": "shared-intermediate",
+        "to": "core-analysis-region",
+        "carries": "shared object enters core analysis"
+      },
+      {
+        "id": "core-to-outputs",
+        "type": "core_to_outputs",
+        "channel": "trunk",
+        "from": "core-analysis-region",
+        "to": "output-ribbon",
+        "carries": "core results are summarized as deliverables"
+      },
+      {
+        "id": "shared-consumed-by-signature-scoring",
+        "type": "evidence_only",
+        "from": "shared-intermediate",
+        "to": "signature-scoring",
+        "visible": false,
+        "carries": "shared input consumption is represented by the shared-to-core trunk, not a fan-out edge"
+      },
+      {
+        "id": "shared-consumed-by-composition-analysis",
+        "type": "evidence_only",
+        "from": "shared-intermediate",
+        "to": "composition-analysis",
+        "visible": false,
+        "carries": "shared input consumption is represented by the shared-to-core trunk, not a fan-out edge"
+      },
+      {
+        "id": "shared-consumed-by-subtype-modeling",
+        "type": "evidence_only",
+        "from": "shared-intermediate",
+        "to": "subtype-modeling",
+        "visible": false,
+        "carries": "shared input consumption is represented by the shared-to-core trunk, not a fan-out edge"
+      }
+    ],
+    "relationship_ledger": {
+      "policy": "semantic-grammar",
+      "shared_input_rule": "parallel consumers of the same matrix/object stay evidence_only unless a real result object flows between modules",
+      "visible_relation_types": ["backbone", "mode_entry", "mode_merge", "side_branch", "shared_to_core", "core_to_outputs"],
+      "evidence_only_examples": ["shared-consumed-by-signature-scoring", "shared-consumed-by-composition-analysis", "shared-consumed-by-subtype-modeling"]
+    },
+    "edges": []
+  }
+}

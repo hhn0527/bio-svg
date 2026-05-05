@@ -1,0 +1,690 @@
+{
+  "version": 1,
+  "description": "Lightweight tool semantics used by bio-svg to map common bioinformatics tool names to workflow stages, inputs, outputs, and domains.",
+  "tools": [
+    {
+      "id": "fastqc",
+      "patterns": ["fastqc"],
+      "stage": "Read QC",
+      "operation": "per-sample read quality control",
+      "inputs": ["FASTQ"],
+      "outputs": ["HTML QC report", "QC metrics"],
+      "domains": ["bulk-rna-seq", "chromatin", "variant-calling", "microbiome-metagenomics"]
+    },
+    {
+      "id": "multiqc",
+      "patterns": ["multiqc"],
+      "stage": "QC aggregation",
+      "operation": "aggregate tool metrics into a multi-sample report",
+      "inputs": ["tool logs", "QC metrics"],
+      "outputs": ["MultiQC HTML report"],
+      "domains": ["bulk-rna-seq", "chromatin", "variant-calling", "microbiome-metagenomics", "proteomics"]
+    },
+    {
+      "id": "fastp",
+      "patterns": ["fastp"],
+      "stage": "Adapter trimming",
+      "operation": "trim adapters and filter low-quality reads",
+      "inputs": ["FASTQ"],
+      "outputs": ["trimmed FASTQ", "QC report"],
+      "domains": ["bulk-rna-seq", "chromatin", "variant-calling", "microbiome-metagenomics"]
+    },
+    {
+      "id": "trimmomatic",
+      "patterns": ["trimmomatic"],
+      "stage": "Adapter trimming",
+      "operation": "trim adapters and low-quality bases",
+      "inputs": ["FASTQ"],
+      "outputs": ["trimmed FASTQ"],
+      "domains": ["bulk-rna-seq", "chromatin", "variant-calling"]
+    },
+    {
+      "id": "star",
+      "patterns": ["star", "star_align", "star solo", "starsolo"],
+      "stage": "Splice-aware alignment",
+      "operation": "align RNA-seq reads to a reference genome",
+      "inputs": ["FASTQ", "genome index", "GTF"],
+      "outputs": ["BAM", "splice junctions", "gene counts"],
+      "domains": ["bulk-rna-seq", "single-cell"]
+    },
+    {
+      "id": "hisat2",
+      "patterns": ["hisat2"],
+      "stage": "Splice-aware alignment",
+      "operation": "align RNA-seq reads to a reference genome",
+      "inputs": ["FASTQ", "genome index"],
+      "outputs": ["SAM/BAM"],
+      "domains": ["bulk-rna-seq"]
+    },
+    {
+      "id": "salmon",
+      "patterns": ["salmon"],
+      "stage": "Transcript quantification",
+      "operation": "quantify transcript abundance by selective alignment or mapping",
+      "inputs": ["FASTQ", "transcriptome index"],
+      "outputs": ["quant.sf", "abundance matrix"],
+      "domains": ["bulk-rna-seq"]
+    },
+    {
+      "id": "kallisto",
+      "patterns": ["kallisto"],
+      "stage": "Transcript quantification",
+      "operation": "pseudoalign reads and quantify transcript abundance",
+      "inputs": ["FASTQ", "transcriptome index"],
+      "outputs": ["abundance.tsv", "abundance matrix"],
+      "domains": ["bulk-rna-seq"]
+    },
+    {
+      "id": "featurecounts",
+      "patterns": ["featurecounts", "feature_counts"],
+      "stage": "Gene-level counting",
+      "operation": "assign aligned reads to genomic features",
+      "inputs": ["BAM", "GTF/GFF"],
+      "outputs": ["gene count matrix"],
+      "domains": ["bulk-rna-seq"]
+    },
+    {
+      "id": "htseq-count",
+      "patterns": ["htseq-count", "htseq count"],
+      "stage": "Gene-level counting",
+      "operation": "count reads overlapping genes or features",
+      "inputs": ["BAM/SAM", "GTF/GFF"],
+      "outputs": ["gene count table"],
+      "domains": ["bulk-rna-seq"]
+    },
+    {
+      "id": "deseq2",
+      "patterns": ["deseq2"],
+      "stage": "Differential expression",
+      "operation": "normalize counts and test differential expression",
+      "inputs": ["count matrix", "sample metadata"],
+      "outputs": ["differential expression table", "diagnostic plots"],
+      "domains": ["bulk-rna-seq"]
+    },
+    {
+      "id": "edger",
+      "patterns": ["edger", "edge r"],
+      "stage": "Differential expression",
+      "operation": "model count data and test differential expression",
+      "inputs": ["count matrix", "sample metadata"],
+      "outputs": ["differential expression table"],
+      "domains": ["bulk-rna-seq"]
+    },
+    {
+      "id": "limma",
+      "patterns": ["limma", "voom"],
+      "stage": "Differential expression",
+      "operation": "linear modeling for expression analysis",
+      "inputs": ["expression matrix", "sample metadata"],
+      "outputs": ["differential expression table"],
+      "domains": ["bulk-rna-seq", "proteomics"]
+    },
+    {
+      "id": "cellranger",
+      "patterns": ["cellranger", "cell ranger"],
+      "stage": "Cell Ranger processing",
+      "operation": "demultiplex, align, count, and generate single-cell matrices",
+      "inputs": ["FASTQ", "reference transcriptome"],
+      "outputs": ["feature-barcode matrix", "web summary"],
+      "domains": ["single-cell"]
+    },
+    {
+      "id": "scanpy",
+      "patterns": ["scanpy", "sc.pp.", "sc.tl.", "anndata"],
+      "stage": "Single-cell analysis",
+      "operation": "QC, normalization, embedding, clustering, and annotation in Python",
+      "inputs": ["AnnData", "count matrix"],
+      "outputs": ["annotated h5ad", "figures", "marker tables"],
+      "domains": ["single-cell", "spatial-transcriptomics"]
+    },
+    {
+      "id": "seurat",
+      "patterns": ["seurat", "seuratobject"],
+      "stage": "Single-cell analysis",
+      "operation": "QC, normalization, integration, clustering, and marker analysis in R",
+      "inputs": ["Seurat object", "count matrix"],
+      "outputs": ["annotated object", "figures", "marker tables"],
+      "domains": ["single-cell", "spatial-transcriptomics"]
+    },
+    {
+      "id": "harmony",
+      "patterns": ["harmony"],
+      "stage": "Batch integration",
+      "operation": "integrate single-cell embeddings across batches",
+      "inputs": ["PCA embeddings", "batch metadata"],
+      "outputs": ["corrected embeddings"],
+      "domains": ["single-cell"]
+    },
+    {
+      "id": "scrublet",
+      "patterns": ["scrublet"],
+      "stage": "Doublet detection",
+      "operation": "score and filter likely doublets in single-cell data",
+      "inputs": ["single-cell count matrix"],
+      "outputs": ["doublet scores", "filtered cells"],
+      "domains": ["single-cell"]
+    },
+    {
+      "id": "spaceranger",
+      "patterns": ["spaceranger", "space ranger"],
+      "stage": "Spatial count generation",
+      "operation": "align Visium reads and produce spatial feature-barcode matrices",
+      "inputs": ["FASTQ", "tissue image", "reference transcriptome"],
+      "outputs": ["spatial matrix", "web summary"],
+      "domains": ["spatial-transcriptomics"]
+    },
+    {
+      "id": "squidpy",
+      "patterns": ["squidpy"],
+      "stage": "Spatial neighborhood analysis",
+      "operation": "analyze spatial graphs, images, and neighborhood enrichment",
+      "inputs": ["spatial AnnData"],
+      "outputs": ["spatial statistics", "figures"],
+      "domains": ["spatial-transcriptomics"]
+    },
+    {
+      "id": "bwa",
+      "patterns": ["bwa", "bwa mem"],
+      "stage": "DNA read alignment",
+      "operation": "align DNA reads to a reference genome",
+      "inputs": ["FASTQ", "reference genome index"],
+      "outputs": ["SAM/BAM"],
+      "domains": ["variant-calling", "chromatin"]
+    },
+    {
+      "id": "bowtie2",
+      "patterns": ["bowtie2", "bowtie"],
+      "stage": "Read alignment",
+      "operation": "align reads to a reference genome",
+      "inputs": ["FASTQ", "reference index"],
+      "outputs": ["SAM/BAM"],
+      "domains": ["chromatin", "microbiome-metagenomics"]
+    },
+    {
+      "id": "samtools",
+      "patterns": ["samtools"],
+      "stage": "Alignment processing",
+      "operation": "sort, index, filter, or summarize alignment files",
+      "inputs": ["SAM/BAM/CRAM"],
+      "outputs": ["processed BAM/CRAM", "alignment metrics"],
+      "domains": ["variant-calling", "chromatin", "bulk-rna-seq"]
+    },
+    {
+      "id": "picard",
+      "patterns": ["picard", "markduplicates", "mark duplicates"],
+      "stage": "Duplicate marking",
+      "operation": "mark duplicates and collect alignment metrics",
+      "inputs": ["BAM"],
+      "outputs": ["deduplicated or marked BAM", "metrics"],
+      "domains": ["variant-calling", "chromatin"]
+    },
+    {
+      "id": "gatk",
+      "patterns": ["gatk", "haplotypecaller", "mutect2", "base_recalibrator", "baserecalibrator"],
+      "stage": "Variant calling",
+      "operation": "perform germline or somatic variant calling and filtering",
+      "inputs": ["BAM/CRAM", "reference genome", "known sites"],
+      "outputs": ["VCF/gVCF", "variant metrics"],
+      "domains": ["variant-calling"]
+    },
+    {
+      "id": "deepvariant",
+      "patterns": ["deepvariant", "deep variant"],
+      "stage": "Variant calling",
+      "operation": "call variants using a deep learning model",
+      "inputs": ["BAM/CRAM", "reference genome"],
+      "outputs": ["VCF/gVCF"],
+      "domains": ["variant-calling"]
+    },
+    {
+      "id": "freebayes",
+      "patterns": ["freebayes"],
+      "stage": "Variant calling",
+      "operation": "haplotype-based variant calling",
+      "inputs": ["BAM", "reference genome"],
+      "outputs": ["VCF"],
+      "domains": ["variant-calling"]
+    },
+    {
+      "id": "bcftools",
+      "patterns": ["bcftools"],
+      "stage": "Variant processing",
+      "operation": "call, filter, normalize, or annotate variants",
+      "inputs": ["VCF/BCF", "BAM"],
+      "outputs": ["processed VCF/BCF"],
+      "domains": ["variant-calling"]
+    },
+    {
+      "id": "vep",
+      "patterns": ["vep", "variant effect predictor"],
+      "stage": "Variant annotation",
+      "operation": "annotate predicted variant consequences",
+      "inputs": ["VCF", "annotation cache"],
+      "outputs": ["annotated VCF/table"],
+      "domains": ["variant-calling"]
+    },
+    {
+      "id": "annovar",
+      "patterns": ["annovar"],
+      "stage": "Variant annotation",
+      "operation": "annotate variants against external databases",
+      "inputs": ["variant table/VCF", "annotation databases"],
+      "outputs": ["annotated variant table"],
+      "domains": ["variant-calling"]
+    },
+    {
+      "id": "macs2",
+      "patterns": ["macs2", "macs3", "macs"],
+      "stage": "Peak calling",
+      "operation": "call enriched chromatin or binding peaks",
+      "inputs": ["BAM", "control BAM"],
+      "outputs": ["narrowPeak/broadPeak", "summits", "signal tracks"],
+      "domains": ["chromatin"]
+    },
+    {
+      "id": "deeptools",
+      "patterns": ["deeptools", "bamcoverage", "computematrix", "plotheatmap"],
+      "stage": "Signal tracks and enrichment plots",
+      "operation": "generate coverage tracks and signal summary plots",
+      "inputs": ["BAM", "regions/peaks"],
+      "outputs": ["bigWig", "heatmaps", "profile plots"],
+      "domains": ["chromatin"]
+    },
+    {
+      "id": "homer",
+      "patterns": ["homer", "findmotifsgenome"],
+      "stage": "Motif analysis",
+      "operation": "find enriched motifs in genomic regions",
+      "inputs": ["peak regions", "reference genome"],
+      "outputs": ["motif tables", "motif report"],
+      "domains": ["chromatin"]
+    },
+    {
+      "id": "kraken2",
+      "patterns": ["kraken2", "kraken"],
+      "stage": "Taxonomic classification",
+      "operation": "classify metagenomic reads against a k-mer database",
+      "inputs": ["FASTQ", "Kraken database"],
+      "outputs": ["taxonomy report", "classified reads"],
+      "domains": ["microbiome-metagenomics"]
+    },
+    {
+      "id": "bracken",
+      "patterns": ["bracken"],
+      "stage": "Taxonomic abundance estimation",
+      "operation": "estimate species abundance from Kraken assignments",
+      "inputs": ["Kraken report", "Bracken database"],
+      "outputs": ["abundance table"],
+      "domains": ["microbiome-metagenomics"]
+    },
+    {
+      "id": "metaphlan",
+      "patterns": ["metaphlan", "metaphlan4"],
+      "stage": "Taxonomic profiling",
+      "operation": "profile microbial community composition with marker genes",
+      "inputs": ["FASTQ/BAM", "marker database"],
+      "outputs": ["taxonomic profile"],
+      "domains": ["microbiome-metagenomics"]
+    },
+    {
+      "id": "humann",
+      "patterns": ["humann", "humann3"],
+      "stage": "Functional profiling",
+      "operation": "profile microbial pathways and gene families",
+      "inputs": ["metagenomic reads", "taxonomy profile"],
+      "outputs": ["pathway abundance", "gene family table"],
+      "domains": ["microbiome-metagenomics"]
+    },
+    {
+      "id": "qiime2",
+      "patterns": ["qiime2", "qiime"],
+      "stage": "Amplicon analysis",
+      "operation": "process amplicon sequences, features, taxonomy, and diversity",
+      "inputs": ["amplicon reads", "metadata"],
+      "outputs": ["feature table", "taxonomy", "diversity metrics"],
+      "domains": ["microbiome-metagenomics"]
+    },
+    {
+      "id": "dada2",
+      "patterns": ["dada2"],
+      "stage": "ASV inference",
+      "operation": "denoise amplicon reads and infer sequence variants",
+      "inputs": ["amplicon reads"],
+      "outputs": ["ASV table", "representative sequences"],
+      "domains": ["microbiome-metagenomics"]
+    },
+    {
+      "id": "mixcr",
+      "patterns": ["mixcr"],
+      "stage": "Repertoire assembly",
+      "operation": "align immune receptor reads and assemble clonotypes",
+      "inputs": ["FASTQ/BAM"],
+      "outputs": ["clonotype table", "repertoire report"],
+      "domains": ["immune-repertoire-hla"]
+    },
+    {
+      "id": "trust4",
+      "patterns": ["trust4"],
+      "stage": "Repertoire assembly",
+      "operation": "extract and assemble TCR/BCR sequences",
+      "inputs": ["FASTQ/BAM"],
+      "outputs": ["clonotype table"],
+      "domains": ["immune-repertoire-hla"]
+    },
+    {
+      "id": "optitype",
+      "patterns": ["optitype"],
+      "stage": "HLA typing",
+      "operation": "infer HLA class I genotypes from sequencing data",
+      "inputs": ["FASTQ/BAM"],
+      "outputs": ["HLA calls"],
+      "domains": ["immune-repertoire-hla"]
+    },
+    {
+      "id": "arcasHLA",
+      "patterns": ["arcashla", "arcas-hla"],
+      "stage": "HLA typing",
+      "operation": "infer HLA genotypes from RNA-seq data",
+      "inputs": ["FASTQ/BAM"],
+      "outputs": ["HLA calls"],
+      "domains": ["immune-repertoire-hla"]
+    },
+    {
+      "id": "cibersort",
+      "patterns": ["cibersort"],
+      "stage": "Immune deconvolution",
+      "operation": "estimate immune cell fractions from expression profiles",
+      "inputs": ["expression matrix", "signature matrix"],
+      "outputs": ["cell fraction table"],
+      "domains": ["tme-immune-oncology"]
+    },
+    {
+      "id": "estimate",
+      "patterns": ["estimate"],
+      "stage": "TME scoring",
+      "operation": "estimate stromal, immune, and tumor purity scores",
+      "inputs": ["expression matrix"],
+      "outputs": ["immune/stromal score table"],
+      "domains": ["tme-immune-oncology"]
+    },
+    {
+      "id": "mcpcounter",
+      "patterns": ["mcpcounter", "mcp-counter"],
+      "stage": "Immune abundance scoring",
+      "operation": "score immune and stromal cell populations from expression data",
+      "inputs": ["expression matrix"],
+      "outputs": ["cell population score table"],
+      "domains": ["tme-immune-oncology"]
+    },
+    {
+      "id": "quantiseq",
+      "patterns": ["quantiseq", "quanTIseq"],
+      "stage": "Immune deconvolution",
+      "operation": "estimate immune cell fractions from bulk expression profiles",
+      "inputs": ["expression matrix"],
+      "outputs": ["cell fraction table"],
+      "domains": ["tme-immune-oncology"]
+    },
+    {
+      "id": "epic",
+      "patterns": ["epic", "epic_deconvolution"],
+      "stage": "Immune deconvolution",
+      "operation": "estimate immune and stromal cell proportions from expression data",
+      "inputs": ["expression matrix"],
+      "outputs": ["cell fraction table"],
+      "domains": ["tme-immune-oncology"]
+    },
+    {
+      "id": "ips",
+      "patterns": ["ips", "immunophenoscore", "immune phenotype score"],
+      "stage": "Signature scoring",
+      "operation": "summarize immune phenotype signatures from expression profiles",
+      "inputs": ["expression matrix", "signature gene sets"],
+      "outputs": ["immune phenotype score table"],
+      "domains": ["tme-immune-oncology"]
+    },
+    {
+      "id": "gsva",
+      "patterns": ["gsva", "ssgsea", "single sample gene set enrichment"],
+      "stage": "Signature scoring",
+      "operation": "score pathway or signature activity per sample",
+      "inputs": ["expression matrix", "gene sets"],
+      "outputs": ["signature score matrix"],
+      "domains": ["bulk-rna-seq", "single-cell", "tme-immune-oncology"]
+    },
+    {
+      "id": "bayesprism",
+      "patterns": ["bayesprism", "bayes prism"],
+      "stage": "Reference-based deconvolution",
+      "operation": "deconvolve tumor expression using a single-cell reference",
+      "inputs": ["bulk expression matrix", "single-cell reference"],
+      "outputs": ["cell fraction table", "tumor expression estimates"],
+      "domains": ["tme-immune-oncology", "single-cell"]
+    },
+    {
+      "id": "ligand-receptor",
+      "patterns": ["ligand receptor", "ligand-receptor", "cell-cell communication"],
+      "stage": "Ligand-receptor scoring",
+      "operation": "score candidate ligand-receptor interactions from expression profiles",
+      "inputs": ["expression matrix", "interaction database"],
+      "outputs": ["interaction score table"],
+      "domains": ["tme-immune-oncology", "single-cell", "spatial-transcriptomics"]
+    },
+    {
+      "id": "cellchat",
+      "patterns": ["cellchat"],
+      "stage": "Cell-cell communication",
+      "operation": "infer ligand-receptor communication networks between cell groups",
+      "inputs": ["single-cell expression object", "cell type labels"],
+      "outputs": ["communication network", "interaction tables"],
+      "domains": ["single-cell", "spatial-transcriptomics", "tme-immune-oncology"]
+    },
+    {
+      "id": "cellphonedb",
+      "patterns": ["cellphonedb", "cellphone db"],
+      "stage": "Cell-cell communication",
+      "operation": "test ligand-receptor interactions between annotated cell types",
+      "inputs": ["single-cell matrix", "cell type labels"],
+      "outputs": ["interaction tables", "summary plots"],
+      "domains": ["single-cell", "spatial-transcriptomics", "tme-immune-oncology"]
+    },
+    {
+      "id": "nichenet",
+      "patterns": ["nichenet", "niche net"],
+      "stage": "Ligand activity inference",
+      "operation": "prioritize ligands explaining target gene programs",
+      "inputs": ["expression matrix", "cell type labels", "ligand-target database"],
+      "outputs": ["ligand activity table"],
+      "domains": ["single-cell", "tme-immune-oncology"]
+    },
+    {
+      "id": "spechla",
+      "patterns": ["spechla", "spec hla"],
+      "stage": "HLA typing",
+      "operation": "infer HLA alleles from sequencing data",
+      "inputs": ["FASTQ/BAM"],
+      "outputs": ["HLA calls"],
+      "domains": ["immune-repertoire-hla"]
+    },
+    {
+      "id": "infercnv",
+      "patterns": ["infercnv", "infer cnv"],
+      "stage": "Single-cell CNV inference",
+      "operation": "infer large-scale copy-number variation from single-cell expression",
+      "inputs": ["single-cell expression matrix", "cell annotations"],
+      "outputs": ["CNV profiles", "tumor cell annotations"],
+      "domains": ["single-cell", "tme-immune-oncology"]
+    },
+    {
+      "id": "copykat",
+      "patterns": ["copykat"],
+      "stage": "Single-cell CNV inference",
+      "operation": "classify aneuploid tumor cells and infer CNV profiles",
+      "inputs": ["single-cell expression matrix"],
+      "outputs": ["CNV profiles", "aneuploid cell calls"],
+      "domains": ["single-cell", "tme-immune-oncology"]
+    },
+    {
+      "id": "cnvkit",
+      "patterns": ["cnvkit", "cnv kit"],
+      "stage": "Copy-number analysis",
+      "operation": "call and segment copy-number changes from sequencing data",
+      "inputs": ["BAM", "target intervals", "reference"],
+      "outputs": ["copy-number segments", "CNV plots"],
+      "domains": ["variant-calling"]
+    },
+    {
+      "id": "star-fusion",
+      "patterns": ["star-fusion", "star fusion"],
+      "stage": "Fusion detection",
+      "operation": "detect expressed gene fusions from RNA-seq alignments",
+      "inputs": ["FASTQ", "STAR index", "fusion annotation database"],
+      "outputs": ["fusion candidate table"],
+      "domains": ["bulk-rna-seq", "tme-immune-oncology"]
+    },
+    {
+      "id": "scvelo",
+      "patterns": ["scvelo", "rna velocity"],
+      "stage": "RNA velocity",
+      "operation": "model spliced and unspliced counts to infer cell state dynamics",
+      "inputs": ["AnnData with spliced/unspliced layers"],
+      "outputs": ["velocity embedding", "trajectory figures"],
+      "domains": ["single-cell"]
+    },
+    {
+      "id": "monocle",
+      "patterns": ["monocle", "pseudotime"],
+      "stage": "Trajectory inference",
+      "operation": "order cells along pseudotime trajectories",
+      "inputs": ["single-cell expression object"],
+      "outputs": ["pseudotime values", "trajectory plots"],
+      "domains": ["single-cell"]
+    },
+    {
+      "id": "doubletfinder",
+      "patterns": ["doubletfinder", "doublet finder"],
+      "stage": "Doublet detection",
+      "operation": "identify likely doublet cells in single-cell data",
+      "inputs": ["single-cell expression object"],
+      "outputs": ["doublet calls"],
+      "domains": ["single-cell"]
+    },
+    {
+      "id": "maxquant",
+      "patterns": ["maxquant"],
+      "stage": "Protein quantification",
+      "operation": "identify and quantify peptides and proteins from mass spectra",
+      "inputs": ["raw/mzML files", "FASTA database"],
+      "outputs": ["proteinGroups table", "peptide table"],
+      "domains": ["proteomics"]
+    },
+    {
+      "id": "msfragger",
+      "patterns": ["msfragger", "fragpipe"],
+      "stage": "Peptide search",
+      "operation": "search spectra and identify peptides",
+      "inputs": ["mzML/raw files", "FASTA database"],
+      "outputs": ["PSM table", "peptide table"],
+      "domains": ["proteomics"]
+    },
+    {
+      "id": "diann",
+      "patterns": ["dia-nn", "diann"],
+      "stage": "DIA quantification",
+      "operation": "quantify DIA proteomics data",
+      "inputs": ["DIA raw/mzML files", "spectral library"],
+      "outputs": ["protein and peptide quantification tables"],
+      "domains": ["proteomics"]
+    },
+    {
+      "id": "spades",
+      "patterns": ["spades", "spades.py"],
+      "stage": "Genome assembly",
+      "operation": "assemble short reads into contigs and scaffolds",
+      "inputs": ["short reads"],
+      "outputs": ["contigs FASTA", "scaffolds FASTA"],
+      "domains": ["genome-assembly-annotation"]
+    },
+    {
+      "id": "flye",
+      "patterns": ["flye"],
+      "stage": "Long-read assembly",
+      "operation": "assemble long reads into contigs",
+      "inputs": ["long reads"],
+      "outputs": ["assembly FASTA", "assembly graph"],
+      "domains": ["genome-assembly-annotation"]
+    },
+    {
+      "id": "quast",
+      "patterns": ["quast"],
+      "stage": "Assembly QC",
+      "operation": "evaluate assembly quality",
+      "inputs": ["assembly FASTA", "reference genome"],
+      "outputs": ["assembly QC report"],
+      "domains": ["genome-assembly-annotation"]
+    },
+    {
+      "id": "busco",
+      "patterns": ["busco"],
+      "stage": "Assembly completeness QC",
+      "operation": "assess completeness using conserved orthologs",
+      "inputs": ["assembly FASTA", "lineage database"],
+      "outputs": ["BUSCO completeness report"],
+      "domains": ["genome-assembly-annotation", "phylogenetics-comparative"]
+    },
+    {
+      "id": "prokka",
+      "patterns": ["prokka"],
+      "stage": "Genome annotation",
+      "operation": "annotate microbial genomes",
+      "inputs": ["assembly FASTA"],
+      "outputs": ["GFF", "GBK", "protein FASTA"],
+      "domains": ["genome-assembly-annotation"]
+    },
+    {
+      "id": "bakta",
+      "patterns": ["bakta"],
+      "stage": "Genome annotation",
+      "operation": "annotate bacterial genomes",
+      "inputs": ["assembly FASTA", "Bakta database"],
+      "outputs": ["GFF", "GBK", "annotation tables"],
+      "domains": ["genome-assembly-annotation"]
+    },
+    {
+      "id": "mafft",
+      "patterns": ["mafft"],
+      "stage": "Multiple sequence alignment",
+      "operation": "align nucleotide or protein sequences",
+      "inputs": ["FASTA sequences"],
+      "outputs": ["multiple sequence alignment"],
+      "domains": ["phylogenetics-comparative"]
+    },
+    {
+      "id": "iqtree",
+      "patterns": ["iqtree", "iq-tree"],
+      "stage": "Tree inference",
+      "operation": "infer phylogenetic trees and support values",
+      "inputs": ["multiple sequence alignment"],
+      "outputs": ["Newick tree", "model report"],
+      "domains": ["phylogenetics-comparative"]
+    },
+    {
+      "id": "raxml",
+      "patterns": ["raxml", "raxml-ng"],
+      "stage": "Tree inference",
+      "operation": "infer maximum-likelihood phylogenetic trees",
+      "inputs": ["multiple sequence alignment"],
+      "outputs": ["Newick tree", "support values"],
+      "domains": ["phylogenetics-comparative"]
+    },
+    {
+      "id": "orthofinder",
+      "patterns": ["orthofinder"],
+      "stage": "Orthology inference",
+      "operation": "infer orthogroups and gene trees across species",
+      "inputs": ["protein FASTA files"],
+      "outputs": ["orthogroup table", "gene trees"],
+      "domains": ["phylogenetics-comparative"]
+    }
+  ]
+}

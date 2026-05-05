@@ -1,0 +1,97 @@
+{
+  "diagram_type": "scientific-figure",
+  "figure_style": "paper-biomed",
+  "layout_family": "comparison-merge",
+  "title": "Bioinformatics Scientific Figure",
+  "subtitle": "Synthetic publication-style scientific schematic",
+  "theme": "paper-biomed",
+  "figure_spec": {
+    "figure_style": "paper-biomed",
+    "layout_family": "comparison-merge",
+    "main_story": "The toolkit validates input data, supports alternative preparation modes, creates a shared analysis object, runs selected analysis families, and exports publication-ready outputs.",
+    "story_signature": {
+      "has_alternative_modes": true,
+      "has_shared_object": true,
+      "has_parallel_core_modules": true,
+      "has_side_branches": false,
+      "output_family_count": 4
+    },
+    "story_graph": {
+      "inputs": ["input-data", "input-qc"],
+      "modes": ["raw-data-mode", "object-mode"],
+      "shared_object": "shared-intermediate",
+      "core_modules": ["signature-scoring", "composition-analysis", "modeling"],
+      "side_branches": [],
+      "outputs": ["output-score-tables", "output-abundance", "output-models", "output-reports"]
+    },
+    "input_qc": {
+      "id": "input-qc-region",
+      "label": "Input / QC",
+      "nodes": [
+        {"id": "input-data", "label": "Raw samples / matrices", "meta": "accepted data", "kind": "input"},
+        {"id": "input-qc", "label": "Input validation / QC", "meta": "format and sample checks", "kind": "process"}
+      ]
+    },
+    "mode_panels": [
+      {"id": "raw-data-mode", "label": "Raw-data mode", "meta": "builds shared object", "kind": "process"},
+      {"id": "object-mode", "label": "Precomputed-object mode", "meta": "formats shared object", "kind": "process"}
+    ],
+    "shared_intermediate": {
+      "id": "shared-intermediate",
+      "label": "Shared analysis object",
+      "meta": "matrix, object, call set, or feature table",
+      "kind": "bundle"
+    },
+    "core_analysis": {
+      "id": "core-analysis-region",
+      "label": "Core analysis",
+      "nodes": [
+        {"id": "signature-scoring", "label": "Signature / pathway scoring", "methods": ["PCA", "z-score", "enrichment"], "kind": "process"},
+        {"id": "composition-analysis", "label": "Composition / abundance analysis", "methods": ["deconvolution", "cell type scores"], "kind": "process"},
+        {"id": "modeling", "label": "Subtype and model analysis", "methods": ["clustering", "networks", "classifiers"], "kind": "bundle"}
+      ]
+    },
+    "outputs": [
+      {"id": "output-score-tables", "label": "Score tables", "kind": "output"},
+      {"id": "output-abundance", "label": "Abundance profiles", "kind": "output"},
+      {"id": "output-models", "label": "Models and labels", "kind": "output"},
+      {"id": "output-reports", "label": "Reports and figures", "kind": "output"}
+    ],
+    "visual_nodes": [
+      {"id": "input-data", "label": "Raw samples / matrices"},
+      {"id": "input-qc", "label": "Input validation / QC"},
+      {"id": "raw-data-mode", "label": "Raw-data mode"},
+      {"id": "object-mode", "label": "Precomputed-object mode"},
+      {"id": "shared-intermediate", "label": "Shared analysis object"},
+      {"id": "signature-scoring", "label": "Signature / pathway scoring"},
+      {"id": "composition-analysis", "label": "Composition / abundance analysis"},
+      {"id": "modeling", "label": "Subtype and model analysis"},
+      {"id": "output-score-tables", "label": "Score tables"},
+      {"id": "output-abundance", "label": "Abundance profiles"},
+      {"id": "output-models", "label": "Models and labels"},
+      {"id": "output-reports", "label": "Reports and figures"}
+    ],
+    "detail_ledger": {
+      "relationship_policy": "show object/result flow; keep function calls and shared-input consumption in the ledger",
+      "compressed_methods": {
+        "signature-scoring": ["PCA", "z-score", "enrichment"],
+        "composition-analysis": ["deconvolution", "cell type scores"],
+        "modeling": ["clustering", "networks", "classifiers"]
+      }
+    },
+    "evidence_map": {
+      "input-data": "README / docs",
+      "input-qc": "source modules",
+      "raw-data-mode": "source modules",
+      "object-mode": "source modules",
+      "shared-intermediate": "artifact graph",
+      "signature-scoring": "analysis modules",
+      "composition-analysis": "analysis modules",
+      "modeling": "analysis modules",
+      "output-score-tables": "output docs",
+      "output-abundance": "output docs",
+      "output-models": "output docs",
+      "output-reports": "output docs"
+    }
+  }
+}

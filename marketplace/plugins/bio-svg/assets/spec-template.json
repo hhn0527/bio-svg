@@ -1,0 +1,196 @@
+{
+  "title": "Detailed Repository Workflow",
+  "subtitle": "Replace with the dominant pipeline from the repository",
+  "theme": "forest-genome",
+  "columns": [
+    {"id": "evidence", "label": "Evidence"},
+    {"id": "inputs", "label": "Inputs"},
+    {"id": "core-a", "label": "Core A"},
+    {"id": "core-b", "label": "Core B"},
+    {"id": "core-c", "label": "Core C"}
+  ],
+  "lanes": [
+    {"id": "evidence", "label": "Repository Evidence"},
+    {"id": "main", "label": "Primary Flow"},
+    {"id": "return", "label": "Return Flow"},
+    {"id": "reports", "label": "Deliverables"}
+  ],
+  "nodes": [
+    {
+      "id": "docs",
+      "label": "README and docs",
+      "lane": "evidence",
+      "column": "evidence",
+      "kind": "input",
+      "meta": "primary workflow narrative"
+    },
+    {
+      "id": "workflow-def",
+      "label": "Workflow file or CLI",
+      "lane": "evidence",
+      "column": "inputs",
+      "kind": "process",
+      "meta": "entrypoint or orchestration layer"
+    },
+    {
+      "id": "raw-data",
+      "label": "Raw data input",
+      "lane": "main",
+      "column": "inputs",
+      "kind": "terminal",
+      "meta": "FASTQ, BAM, matrix, VCF, or similar"
+    },
+    {
+      "id": "references",
+      "label": "Reference assets",
+      "lane": "main",
+      "column": "inputs",
+      "kind": "input",
+      "meta": "genome, index, annotation, config",
+      "slot": 1
+    },
+    {
+      "id": "preprocess",
+      "label": "Preprocess inputs",
+      "lane": "main",
+      "column": "core-a",
+      "kind": "process",
+      "meta": "trim, QC, validate, or stage"
+    },
+    {
+      "id": "branch-choice",
+      "label": "Mode or branch choice",
+      "lane": "main",
+      "column": "core-a",
+      "kind": "decision",
+      "meta": "backend, assay, or method switch",
+      "slot": 1,
+      "dx": -18
+    },
+    {
+      "id": "analysis-ready",
+      "label": "Analysis-ready matrix",
+      "lane": "main",
+      "column": "core-b",
+      "kind": "bundle",
+      "meta": "normalized or transformed shared input",
+      "dx": 8
+    },
+    {
+      "id": "score-stage",
+      "label": "Score signatures",
+      "lane": "main",
+      "column": "core-c",
+      "kind": "process",
+      "meta": "pathways, signatures, or metrics",
+      "slot": 1,
+      "dx": 10
+    },
+    {
+      "id": "method-a",
+      "label": "Method A",
+      "lane": "return",
+      "column": "core-c",
+      "kind": "process",
+      "meta": "first documented method",
+      "slot": 0,
+      "dx": 10
+    },
+    {
+      "id": "method-b",
+      "label": "Method B",
+      "lane": "return",
+      "column": "core-b",
+      "kind": "process",
+      "meta": "second documented method",
+      "slot": 1,
+      "dx": 6
+    },
+    {
+      "id": "optional-method",
+      "label": "Optional method",
+      "lane": "return",
+      "column": "core-a",
+      "kind": "process",
+      "meta": "standalone side branch",
+      "dx": -12
+    },
+    {
+      "id": "qc-report",
+      "label": "QC report",
+      "lane": "reports",
+      "column": "core-a",
+      "kind": "report",
+      "meta": "plots, metrics, or summary tables"
+    },
+    {
+      "id": "matrix-output",
+      "label": "Matrix outputs",
+      "lane": "reports",
+      "column": "core-b",
+      "kind": "output",
+      "meta": "reusable matrices and staged tables"
+    },
+    {
+      "id": "summary-output",
+      "label": "Summary outputs",
+      "lane": "reports",
+      "column": "core-c",
+      "kind": "report",
+      "meta": "scores, plots, or primary result tables"
+    },
+    {
+      "id": "final-report",
+      "label": "Final report",
+      "lane": "reports",
+      "column": "core-a",
+      "kind": "terminal",
+      "meta": "HTML, PDF, JSON, or export bundle",
+      "slot": 1
+    },
+    {
+      "id": "export-bundle",
+      "label": "Export bundle",
+      "lane": "reports",
+      "column": "core-c",
+      "kind": "output",
+      "meta": "CSV, figures, reusable tables",
+      "slot": 1
+    }
+  ],
+  "edges": [
+    {"from": "docs", "to": "workflow-def", "label": "", "style": "solid"},
+    {"from": "workflow-def", "to": "preprocess", "label": "", "style": "solid"},
+    {"from": "raw-data", "to": "preprocess", "label": "", "style": "solid"},
+    {"from": "references", "to": "preprocess", "label": "", "style": "solid"},
+    {"from": "preprocess", "to": "branch-choice", "label": "", "style": "solid"},
+    {"from": "branch-choice", "to": "analysis-ready", "label": "", "style": "solid"},
+    {"from": "branch-choice", "to": "optional-method", "label": "optional branch", "style": "dashed-curved"},
+    {"from": "analysis-ready", "to": "score-stage", "label": "", "style": "solid"},
+    {"from": "analysis-ready", "to": "method-a", "label": "", "style": "solid"},
+    {"from": "analysis-ready", "to": "method-b", "label": "", "style": "solid"},
+    {"from": "preprocess", "to": "qc-report", "label": "", "style": "solid"},
+    {"from": "analysis-ready", "to": "matrix-output", "label": "", "style": "solid"},
+    {"from": "score-stage", "to": "summary-output", "label": "", "style": "solid"},
+    {"from": "optional-method", "to": "summary-output", "label": "", "style": "dashed-curved"},
+    {"from": "matrix-output", "to": "final-report", "label": "", "style": "solid"},
+    {"from": "summary-output", "to": "final-report", "label": "", "style": "solid"},
+    {"from": "summary-output", "to": "export-bundle", "label": "", "style": "solid"}
+  ],
+  "groups": [
+    {
+      "label": "Primary workflow",
+      "from_column": "core-a",
+      "to_column": "core-c",
+      "from_lane": "main",
+      "to_lane": "return"
+    },
+    {
+      "label": "Deliverables near producing stages",
+      "from_column": "core-a",
+      "to_column": "core-c",
+      "from_lane": "reports",
+      "to_lane": "reports"
+    }
+  ]
+}

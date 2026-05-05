@@ -1,0 +1,21 @@
+{
+  "name": "bio-svg-tools",
+  "owner": {
+    "name": "OpenAI Codex"
+  },
+  "metadata": {
+    "description": "Local marketplace for the bio-svg Claude Code plugin.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "bio-svg",
+      "source": "./plugins/bio-svg",
+      "description": "Generate polished SVG workflow diagrams for bioinformatics repositories.",
+      "version": "1.0.0",
+      "author": {
+        "name": "OpenAI Codex"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "bio-svg",
+  "description": "Generate polished SVG workflow diagrams for bioinformatics repositories.",
+  "version": "1.0.0",
+  "author": {
+    "name": "OpenAI Codex"
+  }
+}

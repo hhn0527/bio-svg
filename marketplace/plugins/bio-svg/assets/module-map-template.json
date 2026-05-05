@@ -1,0 +1,236 @@
+{
+  "diagram_type": "module-map",
+  "title": "Repository Module Map",
+  "subtitle": "Grouped modules, selected logic arrows, and deliverables",
+  "theme": "forest-genome",
+  "max_module_edges": 15,
+  "spine": [
+    {
+      "id": "inputs",
+      "label": "Input data",
+      "meta": "tables / matrices / objects",
+      "kind": "input"
+    },
+    {
+      "id": "preprocess",
+      "label": "Preprocess",
+      "meta": "normalize / annotate / clean",
+      "kind": "process"
+    },
+    {
+      "id": "shared-object",
+      "label": "Shared analysis object",
+      "meta": "matrix / model / object",
+      "kind": "bundle"
+    },
+    {
+      "id": "analysis-modules",
+      "label": "Analysis modules",
+      "meta": "grouped method families",
+      "kind": "process"
+    },
+    {
+      "id": "deliverables",
+      "label": "Deliverables",
+      "meta": "tables / plots / reports",
+      "kind": "output"
+    }
+  ],
+  "module_groups": [
+    {
+      "id": "preprocess",
+      "label": "Preprocessing",
+      "modules": [
+        "matrix-cleaning",
+        "annotation"
+      ]
+    },
+    {
+      "id": "profiling",
+      "label": "Profiling Modules",
+      "modules": [
+        "deconvolution",
+        "signature-scoring"
+      ]
+    },
+    {
+      "id": "modeling",
+      "label": "Subtype and Models",
+      "modules": [
+        "subtyping",
+        "risk-modeling"
+      ]
+    },
+    {
+      "id": "reporting",
+      "label": "Reporting",
+      "modules": [
+        "visualization",
+        "export"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "matrix-cleaning",
+      "label": "Matrix cleaning",
+      "group": "preprocess",
+      "input": "raw expression or feature table",
+      "methods": [
+        "normalization",
+        "duplicate collapse",
+        "batch adjustment"
+      ],
+      "outputs": [
+        "cleaned matrix"
+      ]
+    },
+    {
+      "id": "annotation",
+      "label": "Annotation mapping",
+      "group": "preprocess",
+      "input": "cleaned matrix plus references",
+      "methods": [
+        "ID mapping",
+        "reference join"
+      ],
+      "outputs": [
+        "analysis-ready matrix"
+      ]
+    },
+    {
+      "id": "deconvolution",
+      "label": "Cell or feature deconvolution",
+      "group": "profiling",
+      "input": "analysis-ready matrix",
+      "methods": [
+        "Method A",
+        "Method B",
+        "Method C"
+      ],
+      "outputs": [
+        "abundance table",
+        "cell fractions"
+      ]
+    },
+    {
+      "id": "signature-scoring",
+      "label": "Signature scoring",
+      "group": "profiling",
+      "input": "analysis-ready matrix plus gene sets",
+      "methods": [
+        "ssGSEA",
+        "PCA",
+        "z-score"
+      ],
+      "outputs": [
+        "signature score matrix"
+      ]
+    },
+    {
+      "id": "subtyping",
+      "label": "Subtype discovery",
+      "group": "modeling",
+      "input": "abundance and score matrices",
+      "methods": [
+        "clustering",
+        "PCA"
+      ],
+      "outputs": [
+        "subtype labels"
+      ]
+    },
+    {
+      "id": "risk-modeling",
+      "label": "Risk modeling",
+      "group": "modeling",
+      "input": "selected scores and clinical labels",
+      "methods": [
+        "Cox model",
+        "LASSO"
+      ],
+      "outputs": [
+        "risk scores"
+      ]
+    },
+    {
+      "id": "visualization",
+      "label": "Visualization",
+      "group": "reporting",
+      "input": "module result tables",
+      "methods": [
+        "heatmap",
+        "boxplot",
+        "survival plot"
+      ],
+      "outputs": [
+        "figures"
+      ]
+    },
+    {
+      "id": "export",
+      "label": "Result export",
+      "group": "reporting",
+      "input": "tables and figures",
+      "methods": [
+        "table writer",
+        "report bundle"
+      ],
+      "outputs": [
+        "deliverable files"
+      ]
+    }
+  ],
+  "module_edges": [
+    {
+      "from": "matrix-cleaning",
+      "to": "annotation",
+      "label": "clean matrix"
+    },
+    {
+      "from": "deconvolution",
+      "to": "subtyping",
+      "label": "abundance"
+    },
+    {
+      "from": "signature-scoring",
+      "to": "subtyping",
+      "label": "scores"
+    },
+    {
+      "from": "signature-scoring",
+      "to": "risk-modeling",
+      "label": "selected scores"
+    },
+    {
+      "from": "subtyping",
+      "to": "visualization",
+      "label": "labels"
+    },
+    {
+      "from": "risk-modeling",
+      "to": "visualization",
+      "label": "risk scores"
+    },
+    {
+      "from": "visualization",
+      "to": "export",
+      "label": "figures"
+    }
+  ],
+  "deliverables": [
+    "score matrices",
+    "abundance tables",
+    "subtype labels",
+    "figures and reports"
+  ],
+  "sidecars": [
+    {
+      "id": "references",
+      "label": "Reference and setup resources"
+    }
+  ],
+  "notes": [
+    "Use module-map to lower arrow complexity, not to lower project understanding depth."
+  ]
+}

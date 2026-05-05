@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 "${PLUGIN_ROOT}/scripts/auto_repo_to_svg.py" "$@"
+elif command -v python >/dev/null 2>&1; then
+  exec python "${PLUGIN_ROOT}/scripts/auto_repo_to_svg.py" "$@"
+else
+  echo "bio-svg-auto requires python3 or python in PATH." >&2
+  exit 1
+fi
